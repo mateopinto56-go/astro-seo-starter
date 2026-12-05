@@ -1,0 +1,25 @@
+---
+import { SITE } from "../site.config.mjs";
+const { title, description, path = Astro.url.pathname, jsonLd } = Astro.props;
+const canonical = new URL(path, SITE.url).href;
+const graph = jsonLd ?? { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url };
+---
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+  </head>
+  <body>
+    <header><a href="/">{SITE.name}</a> | <a href="/about/">About</a></header>
+    <main><slot /></main>
+  </body>
+</html>

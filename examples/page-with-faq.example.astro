@@ -1,0 +1,10 @@
+---
+// Copy to src/pages/faq.astro. FAQPage needs mainEntity; each Question needs name and acceptedAnswer.
+import Base from "../layouts/Base.astro";
+import { SITE } from "../site.config.mjs";
+const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
+  { "@type": "Question", name: "What is this?", acceptedAnswer: { "@type": "Answer", text: "A starter template." } } ] };
+---
+<Base title={`FAQ: ${SITE.name}`} description="Answers to the most common questions about this example site and starter." path="/faq/" jsonLd={jsonLd}>
+  <h1>FAQ</h1>
+</Base>

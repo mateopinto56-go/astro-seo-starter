@@ -1,0 +1,8 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../site.config.mjs";
+---
+<Base title={`${SITE.name}: home page`} description={SITE.summary + " Start here to find the main pages of the site."} path="/">
+  <h1>{SITE.name}</h1>
+  <p>{SITE.summary}</p>
+</Base>

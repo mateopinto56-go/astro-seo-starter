@@ -1,0 +1,51 @@
+import test, { before } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => readFileSync(join(ROOT, "dist", p), "utf8");
+
+before(() => {
+  const r = spawnSync("npx", ["astro", "build"], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test("every page has title, description, one canonical, one h1 and lang", () => {
+  for (const [file, route] of [["index.html", "/"], ["about/index.html", "/about/"]]) {
+    const h = read(file);
+    assert.match(h, /<html lang="en"/);
+    assert.match(h, /<title>[^<]{10,}<\/title>/);
+    assert.match(h, /<meta name="description" content="[^"]{50,}"/);
+    assert.equal((h.match(/rel="canonical"/g) || []).length, 1);
+    assert.ok(h.includes('href="https://example.com' + route + '"'));
+    assert.equal((h.match(/<h1[ >]/g) || []).length, 1);
+  }
+});
+
+test("JSON-LD blocks are valid JSON with a schema.org context", () => {
+  for (const file of ["index.html", "about/index.html"]) {
+    const blocks = [...read(file).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.equal(blocks.length, 1);
+    const data = JSON.parse(blocks[0][1]);
+    assert.equal(data["@context"], "https://schema.org");
+    assert.ok(data["@type"]);
+  }
+});
+
+test("robots.txt points at the sitemap and the sitemap exists", () => {
+  assert.match(read("robots.txt"), /^Sitemap: https:\/\/example\.com\/sitemap-index\.xml$/m);
+  assert.ok(existsSync(join(ROOT, "dist", "sitemap-index.xml")));
+  assert.match(read("sitemap-0.xml"), /https:\/\/example\.com\/about\//);
+});
+
+test("llms.txt follows the llmstxt.org format", () => {
+  const t = read("llms.txt");
+  assert.match(t, /^# .+\n\n> .+\n/);
+  assert.match(t, /^## .+$/m);
+  const links = t.split("\n").filter((l) => l.startsWith("- "));
+  assert.ok(links.length >= 1);
+  for (const l of links) assert.match(l, /^- \[[^\]]+\]\(https:\/\/[^)]+\)(: .+)?$/);
+});

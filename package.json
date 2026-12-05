@@ -1,0 +1,19 @@
+{
+  "name": "astro-seo-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Mateo Pinto <mateopinto56@gmail.com>",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "test": "node --test tests/",
+    "lighthouse": "npx --yes @lhci/cli@0.14 autorun"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "@astrojs/sitemap": "^3.2.0"
+  }
+}

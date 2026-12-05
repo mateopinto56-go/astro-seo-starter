@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../site.config.mjs";
+const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+  { "@type": "ListItem", position: 1, name: "Home", item: SITE.url + "/" },
+  { "@type": "ListItem", position: 2, name: "About", item: SITE.url + "/about/" } ] };
+---
+<Base title={`About ${SITE.name}`} description="Who runs this site, what it covers and how to get in touch with the team." path="/about/" jsonLd={jsonLd}>
+  <h1>About</h1>
+  <p>Replace this text with your own content.</p>
+</Base>
