@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.js",
     "lighthouse": "npx --yes @lhci/cli@0.14 autorun"
   },
   "dependencies": {
