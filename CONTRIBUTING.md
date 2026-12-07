@@ -4,7 +4,7 @@ Thanks for your interest in improving astro-seo-starter. Small, focused changes 
 
 ## Requirements
 
-- Node.js 22 or newer
+- Node.js 22.23.4 or newer (CI uses 22)
 
 ## Setup
 
