@@ -17,6 +17,7 @@
     "@astrojs/sitemap": "^3.2.0"
   },
   "overrides": {
-    "css-what": "^8.1.0"
+    "css-select@6": { "css-what": "8.1.0" },
+    "svgo@4": { "css-what": "8.1.0" }
   }
 }
