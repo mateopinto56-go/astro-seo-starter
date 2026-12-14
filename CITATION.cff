@@ -2,9 +2,6 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "astro-seo-starter"
-abstract: >-
-  A minimal Astro static-site template with the technical SEO basics already
-  wired and tested.
 authors:
   - family-names: "Pinto"
     given-names: "Mateo"
