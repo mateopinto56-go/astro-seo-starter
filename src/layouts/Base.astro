@@ -1,7 +1,7 @@
 ---
 import { SITE } from "../site.config.mjs";
 const { title, description, path = Astro.url.pathname, jsonLd } = Astro.props;
-const canonical = SITE.url.replace(/\/+$/, "") + path;
+const canonical = SITE.url.replace(/\/+$/, "") + "/" + path.replace(/^\/+/, "");
 const graph = jsonLd ?? { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url };
 ---
 <!doctype html>
