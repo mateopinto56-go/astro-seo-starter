@@ -31,3 +31,15 @@ test("canonical and og:url keep the SITE.url base path", () => {
     `og:url should keep the base path: ${h.match(/property="og:url" content="[^"]*"/)}`
   );
 });
+
+test("a page without an explicit path keeps the base path once", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "about", "index.html"), "utf8");
+  assert.ok(
+    h.includes(`rel="canonical" href="https://example.com/blog/about/"`),
+    `canonical should not repeat the base: ${h.match(/rel="canonical" href="[^"]*"/)}`
+  );
+  assert.ok(
+    h.includes(`property="og:url" content="https://example.com/blog/about/"`),
+    `og:url should not repeat the base: ${h.match(/property="og:url" content="[^"]*"/)}`
+  );
+});
