@@ -16,7 +16,7 @@ const DST_LAYOUT = join(FIXTURE, "src", "layouts", "Base.astro");
 before(() => {
   mkdirSync(dirname(DST_LAYOUT), { recursive: true });
   copyFileSync(SRC_LAYOUT, DST_LAYOUT);
-  const r = spawnSync("npx", ["astro", "build"], { cwd: FIXTURE, encoding: "utf8" });
+  const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
 
