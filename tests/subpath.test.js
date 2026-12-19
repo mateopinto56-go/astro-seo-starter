@@ -1,0 +1,45 @@
+import test, { before } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { copyFileSync, readFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const FIXTURE = join(ROOT, "tests", "fixtures", "subpath");
+// Copy the real Base.astro into the fixture so the test always exercises the
+// current source, not a stale copy. Base.astro reads ../site.config.mjs, which
+// in the fixture is the subpath config below.
+const SRC_LAYOUT = join(ROOT, "src", "layouts", "Base.astro");
+const DST_LAYOUT = join(FIXTURE, "src", "layouts", "Base.astro");
+
+before(() => {
+  mkdirSync(dirname(DST_LAYOUT), { recursive: true });
+  copyFileSync(SRC_LAYOUT, DST_LAYOUT);
+  const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test("canonical and og:url keep the SITE.url base path", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "index.html"), "utf8");
+  assert.ok(
+    h.includes(`rel="canonical" href="https://example.com/blog/"`),
+    `canonical should keep the base path: ${h.match(/rel="canonical" href="[^"]*"/)}`
+  );
+  assert.ok(
+    h.includes(`property="og:url" content="https://example.com/blog/"`),
+    `og:url should keep the base path: ${h.match(/property="og:url" content="[^"]*"/)}`
+  );
+});
+
+test("a page without an explicit path keeps the base path once", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "about", "index.html"), "utf8");
+  assert.ok(
+    h.includes(`rel="canonical" href="https://example.com/blog/about/"`),
+    `canonical should not repeat the base: ${h.match(/rel="canonical" href="[^"]*"/)}`
+  );
+  assert.ok(
+    h.includes(`property="og:url" content="https://example.com/blog/about/"`),
+    `og:url should not repeat the base: ${h.match(/property="og:url" content="[^"]*"/)}`
+  );
+});
