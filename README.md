@@ -15,11 +15,13 @@ A minimal [Astro](https://astro.build) static-site template with the technical S
 ```sh
 git clone https://github.com/mateopinto56-go/astro-seo-starter.git my-site && cd my-site
 npm ci
-# edit src/site.config.mjs (url, name, summary, lang)
-npm run dev          # local server
-npm test             # builds and checks dist/
-npm run lighthouse   # budget check (needs Chrome; set CHROME_PATH if it is not found)
 ```
+
+Edit `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) and use these scripts:
+
+- `npm run dev`: local server.
+- `npm test`: builds and checks `dist/`.
+- `npm run lighthouse`: budget check (needs Chrome; set `CHROME_PATH` if it is not found).
 
 `tests/build.test.js` expects the sample `url` and `lang`. If you change them in `src/site.config.mjs`, update those values in the tests too.
 

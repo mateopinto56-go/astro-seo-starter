@@ -15,11 +15,13 @@ Una plantilla mínima de sitio estático con [Astro](https://astro.build) que ya
 ```sh
 git clone https://github.com/mateopinto56-go/astro-seo-starter.git my-site && cd my-site
 npm ci
-# edita src/site.config.mjs (url, name, summary, lang)
-npm run dev          # servidor local
-npm test             # compila y revisa dist/
-npm run lighthouse   # revisión del presupuesto (necesita Chrome; define CHROME_PATH si no lo encuentra)
 ```
+
+Edita `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) y usa estos scripts:
+
+- `npm run dev`: servidor local.
+- `npm test`: compila y revisa `dist/`.
+- `npm run lighthouse`: revisión del presupuesto (necesita Chrome; define `CHROME_PATH` si no lo encuentra).
 
 `tests/build.test.js` espera la `url` y el `lang` de muestra. Si los cambias en `src/site.config.mjs`, cambia también esos valores en las pruebas.
 
