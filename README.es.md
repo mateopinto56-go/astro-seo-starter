@@ -4,7 +4,7 @@
 
 Una plantilla mínima de sitio estático con [Astro](https://astro.build) que ya trae los fundamentos técnicos de SEO conectados y probados:
 
-- Un layout compartido (`src/layouts/Base.astro`) con `<title>`, meta descripción, un solo `rel=canonical` absoluto, etiquetas Open Graph, `lang` y un bloque JSON-LD (por defecto `WebSite`; cada página puede pasar el suyo: ver `src/pages/about.astro` para un `BreadcrumbList` y `examples/page-with-faq.example.astro` para `FAQPage`).
+- Un layout compartido (`src/layouts/Base.astro`) con `<title>`, meta descripción, un solo `rel=canonical` absoluto, etiquetas Open Graph, `lang` y un bloque JSON-LD (por defecto `WebSite`; cada página puede pasar el suyo: ver `src/pages/about.astro` para un `BreadcrumbList` y `examples/page-with-faq.example.astro` para `FAQPage`). Ese ejemplo solo pone las preguntas en el JSON-LD: muéstralas también en la página, porque Google pide que el contenido marcado sea visible. Google dejó de mostrar los resultados enriquecidos de FAQ en mayo de 2026.
 - `robots.txt` y [`llms.txt`](https://llmstxt.org) producidos en la compilación a partir de `src/site.config.mjs` (endpoints estáticos).
 - Un sitemap con la integración oficial `@astrojs/sitemap`.
 - Un presupuesto de [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (`lighthouserc.json`): rendimiento y buenas prácticas de al menos 0.9, accesibilidad y SEO de al menos 0.95.
@@ -21,11 +21,13 @@ npm test             # compila y revisa dist/
 npm run lighthouse   # revisión del presupuesto (necesita Chrome; define CHROME_PATH si no lo encuentra)
 ```
 
+`tests/build.test.js` espera la `url` y el `lang` de muestra. Si los cambias en `src/site.config.mjs`, cambia también esos valores en las pruebas.
+
 Node 22.23.4 o superior (Astro 7). Añade cada página nueva a `PAGES` en `src/pages/llms.txt.ts`.
 
 ## Reglas y fuentes
 
-Las comprobaciones siguen documentación pública: el formato de llms.txt de <https://llmstxt.org>, los datos estructurados de <https://schema.org> y Google Search Central (datos estructurados, URL canónicas, robots.txt, sitemaps), y la documentación de Astro para endpoints y la integración del sitemap. Las pruebas verifican que el marcado esté **bien formado**; no predicen posicionamiento ni citas. Para un conjunto más amplio de comprobaciones sobre cualquier sitio construido, mira el repositorio hermano `web-release-gates`.
+Las comprobaciones siguen documentación pública: el formato de llms.txt de <https://llmstxt.org>, los datos estructurados de <https://schema.org> y Google Search Central (datos estructurados, URL canónicas, robots.txt, sitemaps), y la documentación de Astro para endpoints y la integración del sitemap. Las pruebas revisan que la portada y la página "about" tengan las etiquetas esperadas y que su JSON-LD sea JSON válido con contexto de schema.org. No validan todo el HTML ni las propiedades que pide cada tipo, y no predicen posicionamiento ni citas. Para un conjunto más amplio de comprobaciones sobre cualquier sitio construido, mira el repositorio hermano `web-release-gates`.
 
 ## Licencia
 

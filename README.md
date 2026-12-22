@@ -4,7 +4,7 @@ English | [Español](README.es.md)
 
 A minimal [Astro](https://astro.build) static-site template with the technical SEO basics already wired and tested:
 
-- A shared layout (`src/layouts/Base.astro`) with `<title>`, meta description, one absolute `rel=canonical`, Open Graph tags, `lang`, and a JSON-LD block (default `WebSite`; pages can pass their own, see `src/pages/about.astro` for a `BreadcrumbList` and `examples/page-with-faq.example.astro` for `FAQPage`).
+- A shared layout (`src/layouts/Base.astro`) with `<title>`, meta description, one absolute `rel=canonical`, Open Graph tags, `lang`, and a JSON-LD block (default `WebSite`; pages can pass their own, see `src/pages/about.astro` for a `BreadcrumbList` and `examples/page-with-faq.example.astro` for `FAQPage`). That example only puts the questions in the JSON-LD: show them on the page too, because Google asks that marked-up content be visible. Google stopped showing FAQ rich results in May 2026.
 - `robots.txt` and [`llms.txt`](https://llmstxt.org) produced at build time from `src/site.config.mjs` (static endpoints).
 - A sitemap through the official `@astrojs/sitemap` integration.
 - A [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) budget (`lighthouserc.json`): performance and best-practices at least 0.9, accessibility and SEO at least 0.95.
@@ -21,11 +21,13 @@ npm test             # builds and checks dist/
 npm run lighthouse   # budget check (needs Chrome; set CHROME_PATH if it is not found)
 ```
 
+`tests/build.test.js` expects the sample `url` and `lang`. If you change them in `src/site.config.mjs`, update those values in the tests too.
+
 Node 22.23.4 or newer (Astro 7). Add each new page to `PAGES` in `src/pages/llms.txt.ts`.
 
 ## Rules and sources
 
-The checks follow public documentation: the llms.txt format from <https://llmstxt.org>, structured data from <https://schema.org> and Google Search Central (structured data, canonical URLs, robots.txt, sitemaps), and Astro's own docs for endpoints and the sitemap integration. The tests verify that the markup is **well formed**; they do not predict rankings or citations. For a broader set of checks over any built site see the companion `web-release-gates` repository.
+The checks follow public documentation: the llms.txt format from <https://llmstxt.org>, structured data from <https://schema.org> and Google Search Central (structured data, canonical URLs, robots.txt, sitemaps), and Astro's own docs for endpoints and the sitemap integration. The tests check that the home and about pages have the expected tags and that their JSON-LD is valid JSON with a schema.org context. They do not validate the full HTML or the properties each schema type needs, and they do not predict rankings or citations. For a broader set of checks over any built site see the companion `web-release-gates` repository.
 
 ## License
 
