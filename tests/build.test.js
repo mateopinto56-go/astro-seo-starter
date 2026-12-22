@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SITE } from "../src/site.config.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, "dist", p), "utf8");
@@ -16,11 +17,11 @@ before(() => {
 test("every page has title, description, one canonical, one h1 and lang", () => {
   for (const [file, route] of [["index.html", "/"], ["about/index.html", "/about/"]]) {
     const h = read(file);
-    assert.match(h, /<html lang="en"/);
+    assert.ok(h.includes(`<html lang="${SITE.lang}"`));
     assert.match(h, /<title>[^<]{10,}<\/title>/);
     assert.match(h, /<meta name="description" content="[^"]{50,}"/);
     assert.equal((h.match(/rel="canonical"/g) || []).length, 1);
-    assert.ok(h.includes('href="https://example.com' + route + '"'));
+    assert.ok(h.includes(`href="${new URL(route, SITE.url).href}"`));
     assert.equal((h.match(/<h1[ >]/g) || []).length, 1);
   }
 });
@@ -36,9 +37,10 @@ test("JSON-LD blocks are valid JSON with a schema.org context", () => {
 });
 
 test("robots.txt points at the sitemap and the sitemap exists", () => {
-  assert.match(read("robots.txt"), /^Sitemap: https:\/\/example\.com\/sitemap-index\.xml$/m);
+  const sitemap = new URL("/sitemap-index.xml", SITE.url).href;
+  assert.ok(read("robots.txt").split(/\r?\n/).includes(`Sitemap: ${sitemap}`));
   assert.ok(existsSync(join(ROOT, "dist", "sitemap-index.xml")));
-  assert.match(read("sitemap-0.xml"), /https:\/\/example\.com\/about\//);
+  assert.ok(read("sitemap-0.xml").includes(`<loc>${new URL("/about/", SITE.url).href}</loc>`));
 });
 
 test("llms.txt follows the llmstxt.org format", () => {
