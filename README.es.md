@@ -17,7 +17,7 @@ git clone https://github.com/mateopinto56-go/astro-seo-starter.git my-site && cd
 npm ci
 ```
 
-Edita `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) y usa estos scripts. Si el sitio vive en una subcarpeta, escríbela en `url` (`https://example.com/shop`): la `base` de Astro sale de ahí.
+Edita `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) y usa estos scripts. Si el sitio vive en una subcarpeta, escríbela en `url` (`https://example.com/shop`): la `base` de Astro sale de ahí. Los buscadores solo leen el `robots.txt` de la raíz del dominio, así que en ese caso añade la línea `Sitemap:` al de la raíz.
 
 - `npm run dev`: servidor local.
 - `npm test`: compila y revisa `dist/`.
