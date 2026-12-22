@@ -43,3 +43,9 @@ test("a page without an explicit path keeps the base path once", () => {
     `og:url should not repeat the base: ${h.match(/property="og:url" content="[^"]*"/)}`
   );
 });
+
+test("a </script> inside JSON-LD data does not close the block", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "index.html"), "utf8");
+  const block = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(h)[1];
+  assert.equal(JSON.parse(block).name, "Example </script><p>x</p> Site");
+});
