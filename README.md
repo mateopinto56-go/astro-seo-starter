@@ -23,8 +23,6 @@ Edit `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) and use these scri
 - `npm test`: builds and checks `dist/`.
 - `npm run lighthouse`: budget check (needs Chrome; set `CHROME_PATH` if it is not found).
 
-`tests/build.test.js` expects the sample `url` and `lang`. If you change them in `src/site.config.mjs`, update those values in the tests too.
-
 Node 22.23.4 or newer (Astro 7). Add each new page to `PAGES` in `src/pages/llms.txt.ts`.
 
 ## Rules and sources

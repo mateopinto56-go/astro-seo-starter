@@ -23,8 +23,6 @@ Edita `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) y usa estos scrip
 - `npm test`: compila y revisa `dist/`.
 - `npm run lighthouse`: revisión del presupuesto (necesita Chrome; define `CHROME_PATH` si no lo encuentra).
 
-`tests/build.test.js` espera la `url` y el `lang` de muestra. Si los cambias en `src/site.config.mjs`, cambia también esos valores en las pruebas.
-
 Node 22.23.4 o superior (Astro 7). Añade cada página nueva a `PAGES` en `src/pages/llms.txt.ts`.
 
 ## Reglas y fuentes
