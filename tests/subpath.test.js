@@ -1,7 +1,7 @@
 import test, { before } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, readFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, readFileSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -57,4 +57,17 @@ test("robots.txt and llms.txt have no double slash when SITE.url ends in one", (
   assert.match(robots, /^Sitemap: https:\/\/example\.com\/blog\/sitemap-index\.xml$/m);
   assert.ok(llms.includes("(https://example.com/blog/about/)"), llms);
   assert.doesNotMatch(robots + llms, /example\.com[^\s)]*\/\//);
+});
+
+// Keep this test last: its failing build replaces the fixture's dist/.
+test("a page without title or description stops the build", () => {
+  const page = join(FIXTURE, "src", "pages", "bare.astro");
+  writeFileSync(page, '---\nimport Base from "../layouts/Base.astro";\n---\n<Base><h1>Bare</h1></Base>\n');
+  try {
+    const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
+    assert.notEqual(r.status, 0, "the build should fail");
+    assert.match(r.stdout + r.stderr, /missing the "title" prop/);
+  } finally {
+    rmSync(page);
+  }
 });
