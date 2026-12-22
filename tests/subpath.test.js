@@ -45,6 +45,12 @@ test("a page without an explicit path keeps the base path once", () => {
   );
 });
 
+test("header links keep the configured base", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "index.html"), "utf8");
+  const header = /<header>[\s\S]*?<\/header>/.exec(h)[0];
+  assert.deepEqual([...header.matchAll(/href="([^"]*)"/g)].map((m) => m[1]), ["/blog/", "/blog/about/"]);
+});
+
 test("a </script> inside JSON-LD data does not close the block", () => {
   const h = readFileSync(join(FIXTURE, "dist", "index.html"), "utf8");
   const block = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(h)[1];
