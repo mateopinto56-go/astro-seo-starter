@@ -13,7 +13,7 @@ Una plantilla mínima de sitio estático con [Astro](https://astro.build) que ya
 ## Cómo usarla
 
 ```sh
-git clone <este repositorio> my-site && cd my-site
+git clone https://github.com/mateopinto56-go/astro-seo-starter.git my-site && cd my-site
 npm ci
 # edita src/site.config.mjs (url, name, summary, lang)
 npm run dev          # servidor local

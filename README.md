@@ -13,7 +13,7 @@ A minimal [Astro](https://astro.build) static-site template with the technical S
 ## Use it
 
 ```sh
-git clone <this repo> my-site && cd my-site
+git clone https://github.com/mateopinto56-go/astro-seo-starter.git my-site && cd my-site
 npm ci
 # edit src/site.config.mjs (url, name, summary, lang)
 npm run dev          # local server
