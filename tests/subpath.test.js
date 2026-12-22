@@ -16,6 +16,7 @@ const DST_LAYOUT = join(FIXTURE, "src", "layouts", "Base.astro");
 before(() => {
   mkdirSync(dirname(DST_LAYOUT), { recursive: true });
   copyFileSync(SRC_LAYOUT, DST_LAYOUT);
+  for (const f of ["url.mjs", "pages/robots.txt.ts", "pages/llms.txt.ts"]) copyFileSync(join(ROOT, "src", f), join(FIXTURE, "src", f));
   const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
@@ -48,4 +49,12 @@ test("a </script> inside JSON-LD data does not close the block", () => {
   const h = readFileSync(join(FIXTURE, "dist", "index.html"), "utf8");
   const block = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(h)[1];
   assert.equal(JSON.parse(block).name, "Example </script><p>x</p> Site");
+});
+
+test("robots.txt and llms.txt have no double slash when SITE.url ends in one", () => {
+  const robots = readFileSync(join(FIXTURE, "dist", "robots.txt"), "utf8");
+  const llms = readFileSync(join(FIXTURE, "dist", "llms.txt"), "utf8");
+  assert.match(robots, /^Sitemap: https:\/\/example\.com\/blog\/sitemap-index\.xml$/m);
+  assert.ok(llms.includes("(https://example.com/blog/about/)"), llms);
+  assert.doesNotMatch(robots + llms, /example\.com[^\s)]*\/\//);
 });
