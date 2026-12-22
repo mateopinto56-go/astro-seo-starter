@@ -1,6 +1,10 @@
 ---
 import { SITE } from "../site.config.mjs";
+interface Props { title: string; description: string; path?: string; jsonLd?: object }
 const { title, description, path, jsonLd } = Astro.props;
+for (const [prop, value] of Object.entries({ title, description })) {
+  if (!value?.trim()) throw new Error(`Base.astro: the page ${Astro.url.pathname} is missing the "${prop}" prop`);
+}
 // An explicit path is relative to SITE.url. The default comes from Astro.url.pathname, which already
 // carries the configured base; SITE.url must include that base too, so it is dropped once here.
 const rel = path ?? Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/+$/, "").length);
@@ -19,7 +23,7 @@ const graph = jsonLd ?? { "@context": "https://schema.org", "@type": "WebSite", 
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, "\\u003c")} />
   </head>
   <body>
     <header><a href="/">{SITE.name}</a> | <a href="/about/">About</a></header>

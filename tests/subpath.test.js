@@ -1,7 +1,7 @@
 import test, { before } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, readFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, readFileSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -16,6 +16,7 @@ const DST_LAYOUT = join(FIXTURE, "src", "layouts", "Base.astro");
 before(() => {
   mkdirSync(dirname(DST_LAYOUT), { recursive: true });
   copyFileSync(SRC_LAYOUT, DST_LAYOUT);
+  for (const f of ["url.mjs", "pages/robots.txt.ts", "pages/llms.txt.ts"]) copyFileSync(join(ROOT, "src", f), join(FIXTURE, "src", f));
   const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
@@ -42,4 +43,31 @@ test("a page without an explicit path keeps the base path once", () => {
     h.includes(`property="og:url" content="https://example.com/blog/about/"`),
     `og:url should not repeat the base: ${h.match(/property="og:url" content="[^"]*"/)}`
   );
+});
+
+test("a </script> inside JSON-LD data does not close the block", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "index.html"), "utf8");
+  const block = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(h)[1];
+  assert.equal(JSON.parse(block).name, "Example </script><p>x</p> Site");
+});
+
+test("robots.txt and llms.txt have no double slash when SITE.url ends in one", () => {
+  const robots = readFileSync(join(FIXTURE, "dist", "robots.txt"), "utf8");
+  const llms = readFileSync(join(FIXTURE, "dist", "llms.txt"), "utf8");
+  assert.match(robots, /^Sitemap: https:\/\/example\.com\/blog\/sitemap-index\.xml$/m);
+  assert.ok(llms.includes("(https://example.com/blog/about/)"), llms);
+  assert.doesNotMatch(robots + llms, /example\.com[^\s)]*\/\//);
+});
+
+// Keep this test last: its failing build replaces the fixture's dist/.
+test("a page without title or description stops the build", () => {
+  const page = join(FIXTURE, "src", "pages", "bare.astro");
+  writeFileSync(page, '---\nimport Base from "../layouts/Base.astro";\n---\n<Base><h1>Bare</h1></Base>\n');
+  try {
+    const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
+    assert.notEqual(r.status, 0, "the build should fail");
+    assert.match(r.stdout + r.stderr, /missing the "title" prop/);
+  } finally {
+    rmSync(page);
+  }
 });
