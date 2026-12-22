@@ -4,6 +4,7 @@ dist/
 .lighthouseci/
 *.log
 .DS_Store
+tests/fixtures/subpath/astro.config.mjs
 tests/fixtures/subpath/src/layouts/Base.astro
 tests/fixtures/subpath/src/url.mjs
 tests/fixtures/subpath/src/pages/*.txt.ts

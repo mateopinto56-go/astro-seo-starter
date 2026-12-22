@@ -16,6 +16,7 @@ const DST_LAYOUT = join(FIXTURE, "src", "layouts", "Base.astro");
 before(() => {
   mkdirSync(dirname(DST_LAYOUT), { recursive: true });
   copyFileSync(SRC_LAYOUT, DST_LAYOUT);
+  copyFileSync(join(ROOT, "astro.config.mjs"), join(FIXTURE, "astro.config.mjs"));
   for (const f of ["url.mjs", "pages/robots.txt.ts", "pages/llms.txt.ts"]) copyFileSync(join(ROOT, "src", f), join(FIXTURE, "src", f));
   copyFileSync(join(ROOT, "examples", "page-with-faq.example.astro"), join(FIXTURE, "src", "pages", "faq.astro"));
   const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
@@ -50,6 +51,13 @@ test("header links keep the configured base", () => {
   const h = readFileSync(join(FIXTURE, "dist", "index.html"), "utf8");
   const header = /<header>[\s\S]*?<\/header>/.exec(h)[0];
   assert.deepEqual([...header.matchAll(/href="([^"]*)"/g)].map((m) => m[1]), ["/blog/", "/blog/about/"]);
+});
+
+test("the sitemap keeps the SITE.url base path", () => {
+  const map = readFileSync(join(FIXTURE, "dist", "sitemap-0.xml"), "utf8");
+  const urls = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(urls.includes("https://example.com/blog/about/"), map);
+  assert.deepEqual(urls.filter((u) => !u.startsWith("https://example.com/blog/")), []);
 });
 
 test("a </script> inside JSON-LD data does not close the block", () => {

@@ -17,7 +17,7 @@ git clone https://github.com/mateopinto56-go/astro-seo-starter.git my-site && cd
 npm ci
 ```
 
-Edit `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) and use these scripts:
+Edit `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) and use these scripts. If the site lives in a subfolder, write it in `url` (`https://example.com/shop`): the Astro `base` comes from there.
 
 - `npm run dev`: local server.
 - `npm test`: builds and checks `dist/`.
