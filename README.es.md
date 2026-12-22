@@ -4,7 +4,7 @@
 
 Una plantilla mínima de sitio estático con [Astro](https://astro.build) que ya trae los fundamentos técnicos de SEO conectados y probados:
 
-- Un layout compartido (`src/layouts/Base.astro`) con `<title>`, meta descripción, un solo `rel=canonical` absoluto, etiquetas Open Graph, `lang` y un bloque JSON-LD (por defecto `WebSite`; cada página puede pasar el suyo: ver `src/pages/about.astro` para un `BreadcrumbList` y `examples/page-with-faq.example.astro` para `FAQPage`). Ese ejemplo solo pone las preguntas en el JSON-LD: muéstralas también en la página, porque Google pide que el contenido marcado sea visible. Google dejó de mostrar los resultados enriquecidos de FAQ en mayo de 2026.
+- Un layout compartido (`src/layouts/Base.astro`) con `<title>`, meta descripción, un solo `rel=canonical` absoluto, etiquetas Open Graph, `lang` y un bloque JSON-LD (por defecto `WebSite`; cada página puede pasar el suyo: ver `src/pages/about.astro` para un `BreadcrumbList` y `examples/page-with-faq.example.astro` para `FAQPage`). Ese ejemplo muestra también las preguntas en la página, porque Google pide que el contenido marcado sea visible. Google dejó de mostrar los resultados enriquecidos de FAQ en mayo de 2026.
 - `robots.txt` y [`llms.txt`](https://llmstxt.org) producidos en la compilación a partir de `src/site.config.mjs` (endpoints estáticos).
 - Un sitemap con la integración oficial `@astrojs/sitemap`.
 - Un presupuesto de [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (`lighthouserc.json`): rendimiento y buenas prácticas de al menos 0.9, accesibilidad y SEO de al menos 0.95.

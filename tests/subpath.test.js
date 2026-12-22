@@ -17,6 +17,7 @@ before(() => {
   mkdirSync(dirname(DST_LAYOUT), { recursive: true });
   copyFileSync(SRC_LAYOUT, DST_LAYOUT);
   for (const f of ["url.mjs", "pages/robots.txt.ts", "pages/llms.txt.ts"]) copyFileSync(join(ROOT, "src", f), join(FIXTURE, "src", f));
+  copyFileSync(join(ROOT, "examples", "page-with-faq.example.astro"), join(FIXTURE, "src", "pages", "faq.astro"));
   const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
@@ -63,6 +64,15 @@ test("robots.txt and llms.txt have no double slash when SITE.url ends in one", (
   assert.match(robots, /^Sitemap: https:\/\/example\.com\/blog\/sitemap-index\.xml$/m);
   assert.ok(llms.includes("(https://example.com/blog/about/)"), llms);
   assert.doesNotMatch(robots + llms, /example\.com[^\s)]*\/\//);
+});
+
+test("the FAQ example shows every question and answer it marks up", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "faq", "index.html"), "utf8");
+  const block = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(h)[1];
+  const main = /<main>([\s\S]*?)<\/main>/.exec(h)[1];
+  const questions = JSON.parse(block).mainEntity;
+  assert.ok(questions.length >= 1);
+  for (const q of questions) for (const text of [q.name, q.acceptedAnswer.text]) assert.ok(main.includes(text), `not visible on the page: ${text}`);
 });
 
 // Keep this test last: its failing build replaces the fixture's dist/.

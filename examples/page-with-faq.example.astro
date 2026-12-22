@@ -7,4 +7,5 @@ const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntit
 ---
 <Base title={`FAQ: ${SITE.name}`} description="Answers to the most common questions about this example site and starter." path="/faq/" jsonLd={jsonLd}>
   <h1>FAQ</h1>
+  {jsonLd.mainEntity.map((q) => (<><h2>{q.name}</h2><p>{q.acceptedAnswer.text}</p></>))}
 </Base>

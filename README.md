@@ -4,7 +4,7 @@ English | [Español](README.es.md)
 
 A minimal [Astro](https://astro.build) static-site template with the technical SEO basics already wired and tested:
 
-- A shared layout (`src/layouts/Base.astro`) with `<title>`, meta description, one absolute `rel=canonical`, Open Graph tags, `lang`, and a JSON-LD block (default `WebSite`; pages can pass their own, see `src/pages/about.astro` for a `BreadcrumbList` and `examples/page-with-faq.example.astro` for `FAQPage`). That example only puts the questions in the JSON-LD: show them on the page too, because Google asks that marked-up content be visible. Google stopped showing FAQ rich results in May 2026.
+- A shared layout (`src/layouts/Base.astro`) with `<title>`, meta description, one absolute `rel=canonical`, Open Graph tags, `lang`, and a JSON-LD block (default `WebSite`; pages can pass their own, see `src/pages/about.astro` for a `BreadcrumbList` and `examples/page-with-faq.example.astro` for `FAQPage`). That example also shows the questions on the page, because Google asks that marked-up content be visible. Google stopped showing FAQ rich results in May 2026.
 - `robots.txt` and [`llms.txt`](https://llmstxt.org) produced at build time from `src/site.config.mjs` (static endpoints).
 - A sitemap through the official `@astrojs/sitemap` integration.
 - A [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) budget (`lighthouserc.json`): performance and best-practices at least 0.9, accessibility and SEO at least 0.95.
