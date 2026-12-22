@@ -4,8 +4,8 @@
 
 Una plantilla mínima de sitio estático con [Astro](https://astro.build) que ya trae los fundamentos técnicos de SEO conectados y probados:
 
-- Un layout compartido (`src/layouts/Base.astro`) con `<title>`, meta descripción, un solo `rel=canonical` absoluto, etiquetas Open Graph, `lang` y un bloque JSON-LD (por defecto `WebSite`; cada página puede pasar el suyo: ver `src/pages/about.astro` para un `BreadcrumbList` y `examples/page-with-faq.example.astro` para `FAQPage`). Ese ejemplo muestra también las preguntas en la página, porque Google pide que el contenido marcado sea visible. Google dejó de mostrar los resultados enriquecidos de FAQ en mayo de 2026.
-- `robots.txt` y [`llms.txt`](https://llmstxt.org) producidos en la compilación a partir de `src/site.config.mjs` (endpoints estáticos).
+- Un layout compartido (`src/layouts/Base.astro`) con `<title>`, meta descripción, un solo `rel=canonical` absoluto, etiquetas Open Graph (título, descripción, URL y tipo; no hay `og:image`, así que añade la tuya), `lang` y un bloque JSON-LD (por defecto `WebSite`; cada página puede pasar el suyo: ver `src/pages/about.astro` para un `BreadcrumbList` y `examples/page-with-faq.example.astro` para `FAQPage`). Ese ejemplo muestra también las preguntas en la página, porque Google pide que el contenido marcado sea visible. Google dejó de mostrar los resultados enriquecidos de FAQ en mayo de 2026.
+- `robots.txt` y [`llms.txt`](https://llmstxt.org) producidos en la compilación a partir de `src/site.config.mjs` (endpoints estáticos). `llms.txt` es para otros servicios: [Google dice](https://developers.google.com/search/updates) que no lo necesita para la Búsqueda y que ni mejora ni empeora la posición.
 - Un sitemap con la integración oficial `@astrojs/sitemap`.
 - Un presupuesto de [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (`lighthouserc.json`): rendimiento y buenas prácticas de al menos 0.9, accesibilidad y SEO de al menos 0.95.
 - Pruebas que compilan el sitio y revisan la salida (`tests/build.test.js`), y un flujo de CI que además ejecuta Lighthouse.
@@ -21,9 +21,9 @@ Edita `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) y usa estos scrip
 
 - `npm run dev`: servidor local.
 - `npm test`: compila y revisa `dist/`.
-- `npm run lighthouse`: revisión del presupuesto (necesita Chrome; define `CHROME_PATH` si no lo encuentra).
+- `npm run lighthouse`: revisión del presupuesto sobre `dist/`, así que ejecuta antes `npm test` o `npm run build` (necesita Chrome; define `CHROME_PATH` si no lo encuentra).
 
-Node 22.23.4 o superior (Astro 7). Añade cada página nueva a `PAGES` en `src/pages/llms.txt.ts`.
+Node 22.23.4 o superior; Astro 7 no admite versiones impares como la 23. Añade cada página nueva a `PAGES` en `src/pages/llms.txt.ts`.
 
 ## Reglas y fuentes
 

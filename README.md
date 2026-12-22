@@ -4,8 +4,8 @@ English | [Español](README.es.md)
 
 A minimal [Astro](https://astro.build) static-site template with the technical SEO basics already wired and tested:
 
-- A shared layout (`src/layouts/Base.astro`) with `<title>`, meta description, one absolute `rel=canonical`, Open Graph tags, `lang`, and a JSON-LD block (default `WebSite`; pages can pass their own, see `src/pages/about.astro` for a `BreadcrumbList` and `examples/page-with-faq.example.astro` for `FAQPage`). That example also shows the questions on the page, because Google asks that marked-up content be visible. Google stopped showing FAQ rich results in May 2026.
-- `robots.txt` and [`llms.txt`](https://llmstxt.org) produced at build time from `src/site.config.mjs` (static endpoints).
+- A shared layout (`src/layouts/Base.astro`) with `<title>`, meta description, one absolute `rel=canonical`, Open Graph tags (title, description, URL and type; there is no `og:image`, so add yours), `lang`, and a JSON-LD block (default `WebSite`; pages can pass their own, see `src/pages/about.astro` for a `BreadcrumbList` and `examples/page-with-faq.example.astro` for `FAQPage`). That example also shows the questions on the page, because Google asks that marked-up content be visible. Google stopped showing FAQ rich results in May 2026.
+- `robots.txt` and [`llms.txt`](https://llmstxt.org) produced at build time from `src/site.config.mjs` (static endpoints). `llms.txt` is for other services: [Google says](https://developers.google.com/search/updates) it does not need it for Search and that it neither helps nor hurts rankings.
 - A sitemap through the official `@astrojs/sitemap` integration.
 - A [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) budget (`lighthouserc.json`): performance and best-practices at least 0.9, accessibility and SEO at least 0.95.
 - Tests that build the site and check the output (`tests/build.test.js`), and a CI workflow that also runs Lighthouse.
@@ -21,9 +21,9 @@ Edit `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) and use these scri
 
 - `npm run dev`: local server.
 - `npm test`: builds and checks `dist/`.
-- `npm run lighthouse`: budget check (needs Chrome; set `CHROME_PATH` if it is not found).
+- `npm run lighthouse`: budget check on `dist/`, so run `npm test` or `npm run build` first (needs Chrome; set `CHROME_PATH` if it is not found).
 
-Node 22.23.4 or newer (Astro 7). Add each new page to `PAGES` in `src/pages/llms.txt.ts`.
+Node 22.23.4 or newer; Astro 7 does not support odd-numbered versions such as 23. Add each new page to `PAGES` in `src/pages/llms.txt.ts`.
 
 ## Rules and sources
 
