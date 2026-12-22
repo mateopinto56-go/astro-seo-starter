@@ -49,3 +49,9 @@ test("llms.txt follows the llmstxt.org format", () => {
   assert.ok(links.length >= 1);
   for (const l of links) assert.match(l, /^- \[[^\]]+\]\(https:\/\/[^)]+\)(: .+)?$/);
 });
+
+test("llms.txt lists every page of the sitemap", () => {
+  const pages = [...read("sitemap-0.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const listed = new Set([...read("llms.txt").matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]));
+  assert.deepEqual(pages.filter((u) => !listed.has(u)), [], "add these pages to PAGES in src/pages/llms.txt.ts");
+});
