@@ -89,6 +89,12 @@ test("a page can name a canonical on another site", () => {
   assert.equal(h.match(/property="og:url" content="([^"]*)"/)[1], "https://other.example/original/");
 });
 
+test("a path with accents or spaces is encoded in the canonical", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "accents", "index.html"), "utf8");
+  assert.equal(h.match(/rel="canonical" href="([^"]*)"/)[1], "https://example.com/blog/caf%C3%A9%20con%20leche/");
+  assert.equal(h.match(/property="og:url" content="([^"]*)"/)[1], "https://example.com/blog/caf%C3%A9%20con%20leche/");
+});
+
 // Keep this test last: its failing build replaces the fixture's dist/.
 test("a page without title or description stops the build", () => {
   const page = join(FIXTURE, "src", "pages", "bare.astro");
