@@ -105,6 +105,12 @@ test("a title can be zero", () => {
   assert.match(h, /<title>0<\/title>/);
 });
 
+test("a path that starts with // names another site", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "mirror", "index.html"), "utf8");
+  assert.equal(h.match(/rel="canonical" href="([^"]*)"/)[1], "https://other.example/original/");
+  assert.equal(h.match(/property="og:url" content="([^"]*)"/)[1], "https://other.example/original/");
+});
+
 // Keep the next two tests last: their builds replace the fixture's dist/.
 test("a page without title or description stops the build", () => {
   const page = join(FIXTURE, "src", "pages", "bare.astro");

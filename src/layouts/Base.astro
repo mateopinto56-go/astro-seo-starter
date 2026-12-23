@@ -8,7 +8,7 @@ for (const [prop, value] of Object.entries({ title, description })) {
 }
 // An explicit path is relative to SITE.url, or a full URL when the original is somewhere else.
 // The default is Astro.url.pathname, which already carries the base Astro serves the site from.
-const url = path == null ? Astro.url.pathname : URL.canParse(path) ? path : abs(SITE.url, path);
+const url = path == null ? Astro.url.pathname : String(path).startsWith("//") || URL.canParse(path) ? path : abs(SITE.url, path);
 const canonical = new URL(url, SITE.url).href;
 const graph = jsonLd ?? { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url };
 ---
