@@ -56,7 +56,7 @@ test("header links keep the configured base", () => {
 test("the sitemap keeps the SITE.url base path", () => {
   const map = readFileSync(join(FIXTURE, "dist", "sitemap-0.xml"), "utf8");
   const urls = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.ok(urls.includes("https://example.com/blog/about/"), map);
+  assert.ok(urls.some((u) => u === "https://example.com/blog/about/"), map);
   assert.deepEqual(urls.filter((u) => !u.startsWith("https://example.com/blog/")), []);
 });
 
