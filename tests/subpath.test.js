@@ -95,6 +95,11 @@ test("a path with accents or spaces is encoded in the canonical", () => {
   assert.equal(h.match(/property="og:url" content="([^"]*)"/)[1], "https://example.com/blog/caf%C3%A9%20con%20leche/");
 });
 
+test("a title can be a number", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "year", "index.html"), "utf8");
+  assert.match(h, /<title>2026<\/title>/);
+});
+
 // Keep this test last: its failing build replaces the fixture's dist/.
 test("a page without title or description stops the build", () => {
   const page = join(FIXTURE, "src", "pages", "bare.astro");
