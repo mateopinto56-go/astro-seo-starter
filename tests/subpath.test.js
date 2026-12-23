@@ -100,7 +100,7 @@ test("a title can be a number", () => {
   assert.match(h, /<title>2026<\/title>/);
 });
 
-// Keep this test last: its failing build replaces the fixture's dist/.
+// Keep the next two tests last: their builds replace the fixture's dist/.
 test("a page without title or description stops the build", () => {
   const page = join(FIXTURE, "src", "pages", "bare.astro");
   writeFileSync(page, '---\nimport Base from "../layouts/Base.astro";\n---\n<Base><h1>Bare</h1></Base>\n');
@@ -111,4 +111,15 @@ test("a page without title or description stops the build", () => {
   } finally {
     rmSync(page);
   }
+});
+
+test("without a path, the canonical is where Astro serves the page", () => {
+  const config = join(FIXTURE, "astro.config.mjs");
+  const text = readFileSync(config, "utf8");
+  writeFileSync(config, text.replace(/^  base: .*$/m, '  base: "/repo",'));
+  const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
+  writeFileSync(config, text);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const h = readFileSync(join(FIXTURE, "dist", "about", "index.html"), "utf8");
+  assert.equal(h.match(/rel="canonical" href="([^"]*)"/)[1], "https://example.com/repo/about/");
 });

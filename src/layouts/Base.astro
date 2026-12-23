@@ -6,10 +6,10 @@ const { title, description, path, jsonLd } = Astro.props;
 for (const [prop, value] of Object.entries({ title, description })) {
   if (!String(value || "").trim()) throw new Error(`Base.astro: the page ${Astro.url.pathname} is missing the "${prop}" prop`);
 }
-// An explicit path is relative to SITE.url, or a full URL when the original is somewhere else. The default comes from Astro.url.pathname, which already
-// carries the configured base; SITE.url must include that base too, so it is dropped once here.
-const rel = path ?? Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/+$/, "").length);
-const canonical = new URL(URL.canParse(rel) ? rel : abs(SITE.url, rel)).href;
+// An explicit path is relative to SITE.url, or a full URL when the original is somewhere else.
+// The default is Astro.url.pathname, which already carries the base Astro serves the site from.
+const url = path == null ? Astro.url.pathname : URL.canParse(path) ? path : abs(SITE.url, path);
+const canonical = new URL(url, SITE.url).href;
 const graph = jsonLd ?? { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url };
 ---
 <!doctype html>
