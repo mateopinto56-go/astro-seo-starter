@@ -8,6 +8,8 @@ import { SITE } from "../src/site.config.mjs";
 import { abs } from "../src/url.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+// The canonical and the sitemap write accents and capitals in the domain the way URL does.
+const full = (route) => new URL(abs(SITE.url, route)).href;
 const read = (p) => readFileSync(join(ROOT, "dist", p), "utf8");
 
 before(() => {
@@ -22,7 +24,7 @@ test("every page has title, description, one canonical, one h1 and lang", () => 
     assert.match(h, /<title>[^<]{10,}<\/title>/);
     assert.match(h, /<meta name="description" content="[^"]{50,}"/);
     assert.equal((h.match(/rel="canonical"/g) || []).length, 1);
-    assert.ok(h.includes(`href="${abs(SITE.url, route)}"`));
+    assert.ok(h.includes(`href="${full(route)}"`));
     assert.equal((h.match(/<h1[ >]/g) || []).length, 1);
   }
 });
@@ -41,7 +43,7 @@ test("robots.txt points at the sitemap and the sitemap exists", () => {
   const sitemap = abs(SITE.url, "/sitemap-index.xml");
   assert.ok(read("robots.txt").split(/\r?\n/).includes(`Sitemap: ${sitemap}`));
   assert.ok(existsSync(join(ROOT, "dist", "sitemap-index.xml")));
-  assert.ok(read("sitemap-0.xml").includes(`<loc>${abs(SITE.url, "/about/")}</loc>`));
+  assert.ok(read("sitemap-0.xml").includes(`<loc>${full("/about/")}</loc>`));
 });
 
 test("llms.txt follows the llmstxt.org format", () => {
@@ -55,6 +57,6 @@ test("llms.txt follows the llmstxt.org format", () => {
 
 test("llms.txt lists every page of the sitemap", () => {
   const pages = [...read("sitemap-0.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  const listed = new Set([...read("llms.txt").matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]));
+  const listed = new Set([...read("llms.txt").matchAll(/\]\(([^)]+)\)/g)].map((m) => new URL(m[1]).href));
   assert.deepEqual(pages.filter((u) => !listed.has(u)), [], "add these pages to PAGES in src/pages/llms.txt.ts");
 });
