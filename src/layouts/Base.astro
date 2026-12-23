@@ -4,7 +4,7 @@ import { abs } from "../url.mjs";
 interface Props { title: string | number; description: string; path?: string; jsonLd?: object }
 const { title, description, path, jsonLd } = Astro.props;
 for (const [prop, value] of Object.entries({ title, description })) {
-  if (!String(value || "").trim()) throw new Error(`Base.astro: the page ${Astro.url.pathname} is missing the "${prop}" prop`);
+  if (value !== 0 && !String(value || "").trim()) throw new Error(`Base.astro: the page ${Astro.url.pathname} is missing the "${prop}" prop`);
 }
 // An explicit path is relative to SITE.url, or a full URL when the original is somewhere else.
 // The default is Astro.url.pathname, which already carries the base Astro serves the site from.

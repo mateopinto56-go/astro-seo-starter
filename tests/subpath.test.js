@@ -100,6 +100,11 @@ test("a title can be a number", () => {
   assert.match(h, /<title>2026<\/title>/);
 });
 
+test("a title can be zero", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "zero", "index.html"), "utf8");
+  assert.match(h, /<title>0<\/title>/);
+});
+
 // Keep the next two tests last: their builds replace the fixture's dist/.
 test("a page without title or description stops the build", () => {
   const page = join(FIXTURE, "src", "pages", "bare.astro");
