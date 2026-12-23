@@ -83,6 +83,12 @@ test("the FAQ example shows every question and answer it marks up", () => {
   for (const q of questions) for (const text of [q.name, q.acceptedAnswer.text]) assert.ok(main.includes(text), `not visible on the page: ${text}`);
 });
 
+test("a page can name a canonical on another site", () => {
+  const h = readFileSync(join(FIXTURE, "dist", "syndicated", "index.html"), "utf8");
+  assert.equal(h.match(/rel="canonical" href="([^"]*)"/)[1], "https://other.example/original/");
+  assert.equal(h.match(/property="og:url" content="([^"]*)"/)[1], "https://other.example/original/");
+});
+
 // Keep this test last: its failing build replaces the fixture's dist/.
 test("a page without title or description stops the build", () => {
   const page = join(FIXTURE, "src", "pages", "bare.astro");
