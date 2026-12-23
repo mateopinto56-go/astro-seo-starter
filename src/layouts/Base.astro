@@ -1,14 +1,15 @@
 ---
 import { SITE } from "../site.config.mjs";
 import { abs } from "../url.mjs";
-interface Props { title: string | number; description: string; path?: string; jsonLd?: object }
+interface Props { title: string | number; description: string; path?: string | number; jsonLd?: object }
 const { title, description, path, jsonLd } = Astro.props;
 for (const [prop, value] of Object.entries({ title, description })) {
   if (value !== 0 && !String(value || "").trim()) throw new Error(`Base.astro: the page ${Astro.url.pathname} is missing the "${prop}" prop`);
 }
 // An explicit path is relative to SITE.url, or a full URL when the original is somewhere else.
 // The default is Astro.url.pathname, which already carries the base Astro serves the site from.
-const url = path == null ? Astro.url.pathname : String(path).startsWith("//") || URL.canParse(path) ? path : abs(SITE.url, path);
+const target = String(path ?? "").trim();
+const url = path == null ? Astro.url.pathname : target.startsWith("//") || URL.canParse(target) ? target : abs(SITE.url, target);
 const canonical = new URL(url, SITE.url).href;
 const graph = jsonLd ?? { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url };
 ---

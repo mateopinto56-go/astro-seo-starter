@@ -111,6 +111,13 @@ test("a path that starts with // names another site", () => {
   assert.equal(h.match(/property="og:url" content="([^"]*)"/)[1], "https://other.example/original/");
 });
 
+test("a path can be a number or have spaces around it", () => {
+  for (const [page, url] of [["number-path", "https://example.com/blog/404"], ["spaces", "https://example.com/blog/p/"]]) {
+    const h = readFileSync(join(FIXTURE, "dist", page, "index.html"), "utf8");
+    assert.equal(h.match(/rel="canonical" href="([^"]*)"/)[1], url);
+  }
+});
+
 // Keep the next two tests last: their builds replace the fixture's dist/.
 test("a page without title or description stops the build", () => {
   const page = join(FIXTURE, "src", "pages", "bare.astro");
