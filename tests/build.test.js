@@ -25,6 +25,7 @@ test("every page has title, description, one canonical, one h1 and lang", () => 
     assert.match(h, /<meta name="description" content="[^"]{50,}"/);
     assert.equal((h.match(/rel="canonical"/g) || []).length, 1);
     assert.ok(h.includes(`href="${full(route)}"`));
+    for (const p of ["title", "description", "type"]) assert.match(h, new RegExp(`property="og:${p}" content="[^"]+"`));
     assert.equal((h.match(/<h1[ >]/g) || []).length, 1);
   }
 });

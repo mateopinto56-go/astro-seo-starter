@@ -118,14 +118,14 @@ test("a path can be a number or have spaces around it", () => {
   }
 });
 
-// Keep the next two tests last: their builds replace the fixture's dist/.
-test("a page without title or description stops the build", () => {
+// Keep the next tests last: their builds replace the fixture's dist/.
+for (const [props, missing] of [["", "title"], ['title="x"', "description"]]) test(`a page without ${missing} stops the build`, () => {
   const page = join(FIXTURE, "src", "pages", "bare.astro");
-  writeFileSync(page, '---\nimport Base from "../layouts/Base.astro";\n---\n<Base><h1>Bare</h1></Base>\n');
+  writeFileSync(page, `---\nimport Base from "../layouts/Base.astro";\n---\n<Base ${props}><h1>Bare</h1></Base>\n`);
   try {
     const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
     assert.notEqual(r.status, 0, "the build should fail");
-    assert.match(r.stdout + r.stderr, /missing the "title" prop/);
+    assert.match(r.stdout + r.stderr, new RegExp(`missing the "${missing}" prop`));
   } finally {
     rmSync(page);
   }
