@@ -17,7 +17,7 @@ before(() => {
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
 
-test("every page has title, description, one canonical, one h1 and lang", () => {
+test("the home and about pages have title, description, one canonical, one h1 and lang", () => {
   for (const [file, route] of [["index.html", "/"], ["about/index.html", "/about/"]]) {
     const h = read(file);
     assert.ok(h.includes(`<html lang="${SITE.lang}"`));
