@@ -60,7 +60,7 @@ function hora(h, m, original, grupo) {
 }
 
 function parsearRango(texto, grupo) {
-  const m = texto.match(/^(\d{1,2})(?:[:.](\d{2}))?\s*h?\s*(?:-|a)\s*(\d{1,2})(?:[:.](\d{2}))?\s*h?$/);
+  const m = texto.match(/^(\d{1,2})(?:[:.](\d{2}))? ?h? ?(?:-|a) ?(\d{1,2})(?:[:.](\d{2}))? ?h?$/);
   if (!m) throw new Error(`No se entiende el rango de horas «${texto}» en «${grupo}».`);
   return { opens: hora(m[1], m[2], texto, grupo), closes: hora(m[3], m[4], texto, grupo) };
 }
@@ -87,7 +87,7 @@ export function parsearHorario(texto) {
     let rangos;
     if (/^24\s*(h|horas)$/.test(resto)) rangos = [{ opens: "00:00", closes: "23:59" }];
     else if (/^cerrad[oa]s?$/.test(resto)) rangos = [{ opens: "00:00", closes: "00:00" }];
-    else rangos = resto.split(/\s+y\s+|,/).map((r) => parsearRango(r.trim(), original));
+    else rangos = resto.split(/ y |,/).map((r) => parsearRango(r.trim(), original));
     const cierra = /^cerrad/.test(resto);
     for (const i of dias) if ((visto[i] ??= cierra) !== cierra) throw new Error(`Un día sale abierto y cerrado en «${texto}».`);
     const dayOfWeek = dias.map((i) => `https://schema.org/${DIAS[i]}`);
