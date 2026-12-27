@@ -29,6 +29,11 @@ Node 22.23.4 or newer; Astro 7 does not support odd-numbered versions such as 23
 
 The checks follow public documentation: the llms.txt format from <https://llmstxt.org>, structured data from <https://schema.org> and Google Search Central (structured data, canonical URLs, robots.txt, sitemaps), and Astro's own docs for endpoints and the sitemap integration. The tests check that the home and about pages have the expected tags and that their JSON-LD is valid JSON with a schema.org context. They do not validate the full HTML or the properties each schema type needs, and they do not predict rankings or citations. For a broader set of checks over any built site see the companion `web-release-gates` repository.
 
+## Also in this repository
+
+- [`astro-hreflang`](tools/astro-hreflang/README.md): Astro integration that writes the `hreflang` links of each page, with translated addresses.
+- [`schema-negocio-local-es`](tools/schema-negocio-local-es/README.md): write and check the structured data of a local business, with opening hours in Spanish.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

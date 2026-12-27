@@ -1,0 +1,19 @@
+{
+  "tipo": "CafeOrCoffeeShop",
+  "nombre": "Café Ejemplo",
+  "direccion": {
+    "calle": "Calle Ficticia 123",
+    "localidad": "Ciudad de México",
+    "region": "CDMX",
+    "codigoPostal": "00000",
+    "pais": "MX"
+  },
+  "telefono": "+525500000000",
+  "url": "https://www.example.com/cafe",
+  "precio": "$$",
+  "geo": {
+    "lat": 19.432608,
+    "lng": -99.133209
+  },
+  "horario": "Lun a Vie 8-20; Sáb 9:30-13:00; Domingo cerrado"
+}

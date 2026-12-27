@@ -1,0 +1,39 @@
+{
+  "name": "schema-negocio-local-es",
+  "version": "0.1.0",
+  "description": "Zero-dependency library and CLI that generates and validates schema.org JSON-LD for LocalBusiness, MedicalClinic and Physician, with opening hours written in Spanish.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mateo Pinto",
+  "keywords": [
+    "schema.org",
+    "json-ld",
+    "local-seo",
+    "localbusiness",
+    "medicalclinic",
+    "spanish"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "schema-local": "./bin/schema-local.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "README.es.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mateopinto56-go/astro-seo-starter.git",
+    "directory": "tools/schema-negocio-local-es"
+  }
+}

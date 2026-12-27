@@ -1,0 +1,7 @@
+---
+import config from 'virtual:astro-hreflang';
+import { hreflangLinks } from './links.js';
+
+const links = hreflangLinks({ ...config, pathname: Astro.url.pathname });
+---
+{links.map((l) => <link rel="alternate" hreflang={l.hreflang} href={l.href} />)}
