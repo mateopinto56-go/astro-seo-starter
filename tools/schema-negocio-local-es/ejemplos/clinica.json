@@ -1,0 +1,17 @@
+{
+  "tipo": "MedicalClinic",
+  "nombre": "Clínica Ejemplo Norte",
+  "direccion": {
+    "calle": "Calle Ficticia 123",
+    "localidad": "Ciudad de México",
+    "region": "CDMX",
+    "codigoPostal": "00000",
+    "pais": "MX"
+  },
+  "telefono": "+525500000000",
+  "url": "https://www.example.com/clinica",
+  "precio": "$$",
+  "geo": { "lat": 19.432608, "lng": -99.133209 },
+  "horario": "Lun a Vie 9-18; Sáb 9:30-13:00; Domingo cerrado",
+  "especialidad": "Dermatology"
+}

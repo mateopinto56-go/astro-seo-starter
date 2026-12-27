@@ -29,6 +29,11 @@ Node 22.23.4 o superior; Astro 7 no admite versiones impares como la 23. Añade 
 
 Las comprobaciones siguen documentación pública: el formato de llms.txt de <https://llmstxt.org>, los datos estructurados de <https://schema.org> y Google Search Central (datos estructurados, URL canónicas, robots.txt, sitemaps), y la documentación de Astro para endpoints y la integración del sitemap. Las pruebas revisan que la portada y la página "about" tengan las etiquetas esperadas y que su JSON-LD sea JSON válido con contexto de schema.org. No validan todo el HTML ni las propiedades que pide cada tipo, y no predicen posicionamiento ni citas. Para un conjunto más amplio de comprobaciones sobre cualquier sitio construido, mira el repositorio hermano `web-release-gates`.
 
+## También en este repositorio
+
+- [`astro-hreflang`](tools/astro-hreflang/README.es.md): integración de Astro que escribe los enlaces `hreflang` de cada página, con direcciones traducidas.
+- [`schema-negocio-local-es`](tools/schema-negocio-local-es/README.es.md): escribe y comprueba los datos estructurados de un negocio local, con el horario en español.
+
 ## Licencia
 
 MIT, ver [LICENSE](LICENSE).
