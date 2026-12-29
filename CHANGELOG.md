@@ -2,7 +2,7 @@
 
 What changed in each release, newest first. Versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## [v0.2.0](https://github.com/mateopinto56-go/astro-seo-starter/releases/tag/v0.2.0) - 2026-12-30
 
 - The README opens with a recording of what a build writes.
 - New: [`astro-hreflang`](tools/astro-hreflang/README.md), an Astro integration that writes the `hreflang` links of each page, with translated addresses.
