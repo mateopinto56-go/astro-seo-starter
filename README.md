@@ -2,7 +2,11 @@ English | [Español](README.es.md)
 
 # astro-seo-starter
 
-A minimal [Astro](https://astro.build) static-site template with the technical SEO basics already wired and tested:
+A minimal [Astro](https://astro.build) static-site template with the technical SEO basics already wired and tested. This is what a build of the template writes:
+
+![Terminal: the built robots.txt with its sitemap address, llms.txt with the two pages, and the canonical link of the about page](docs/demo.gif)
+
+What it includes:
 
 - A shared layout (`src/layouts/Base.astro`) with `<title>`, meta description, one absolute `rel=canonical`, Open Graph tags (title, description, URL and type; there is no `og:image`, so add yours), `lang`, and a JSON-LD block (default `WebSite`; pages can pass their own, see `src/pages/about.astro` for a `BreadcrumbList` and `examples/page-with-faq.example.astro` for `FAQPage`). That example also shows the questions on the page, because Google asks that marked-up content be visible. Google stopped showing FAQ rich results in May 2026.
 - `robots.txt` and [`llms.txt`](https://llmstxt.org) produced at build time from `src/site.config.mjs` (static endpoints). `llms.txt` is for other services: [Google says](https://developers.google.com/search/updates) it does not need it for Search and that it neither helps nor hurts rankings.

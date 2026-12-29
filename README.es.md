@@ -2,7 +2,11 @@
 
 # astro-seo-starter
 
-Una plantilla mínima de sitio estático con [Astro](https://astro.build) que ya trae los fundamentos técnicos de SEO conectados y probados:
+Una plantilla mínima de sitio estático con [Astro](https://astro.build) que ya trae los fundamentos técnicos de SEO conectados y probados. Esto es lo que escribe una compilación de la plantilla:
+
+![Terminal: el robots.txt compilado con la dirección de su sitemap, llms.txt con las dos páginas y el enlace canonical de la página «about»](docs/demo.gif)
+
+Qué incluye:
 
 - Un layout compartido (`src/layouts/Base.astro`) con `<title>`, meta descripción, un solo `rel=canonical` absoluto, etiquetas Open Graph (título, descripción, URL y tipo; no hay `og:image`, así que añade la tuya), `lang` y un bloque JSON-LD (por defecto `WebSite`; cada página puede pasar el suyo: ver `src/pages/about.astro` para un `BreadcrumbList` y `examples/page-with-faq.example.astro` para `FAQPage`). Ese ejemplo muestra también las preguntas en la página, porque Google pide que el contenido marcado sea visible. Google dejó de mostrar los resultados enriquecidos de FAQ en mayo de 2026.
 - `robots.txt` y [`llms.txt`](https://llmstxt.org) producidos en la compilación a partir de `src/site.config.mjs` (endpoints estáticos). `llms.txt` es para otros servicios: [Google dice](https://developers.google.com/search/updates) que no lo necesita para la Búsqueda y que ni mejora ni empeora la posición.

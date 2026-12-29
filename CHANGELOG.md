@@ -2,6 +2,13 @@
 
 What changed in each release, newest first. Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- The README opens with a recording of what a build writes.
+- New: [`astro-hreflang`](tools/astro-hreflang/README.md), an Astro integration that writes the `hreflang` links of each page, with translated addresses.
+- New: [`schema-negocio-local-es`](tools/schema-negocio-local-es/README.md) writes and checks the structured data of a local business, with opening hours in Spanish.
+- The template installs `domutils` 4 instead of 3, which has 12 published security alerts as of 29 December 2026. A site made from v0.1.1 does not change by itself: copy the `overrides` of [`package.json`](package.json) and run `npm install`.
+
 ## [v0.1.1](https://github.com/mateopinto56-go/astro-seo-starter/releases/tag/v0.1.1) - 2026-12-23
 
 Fixes the structured data and the URLs of the template. Sites made from v0.1.0 have the same problems: this is a template, so an update does not reach them by itself.
