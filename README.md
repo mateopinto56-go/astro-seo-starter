@@ -8,8 +8,8 @@ A minimal [Astro](https://astro.build) static-site template with the technical S
 
 What it includes:
 
-- A shared layout (`src/layouts/Base.astro`) with `<title>`, meta description, one absolute `rel=canonical`, Open Graph tags (title, description, URL and type; there is no `og:image`, so add yours), `lang`, and a JSON-LD block (default `WebSite`; pages can pass their own, see `src/pages/about.astro` for a `BreadcrumbList` and `examples/page-with-faq.example.astro` for `FAQPage`). That example also shows the questions on the page, because Google asks that marked-up content be visible. Google stopped showing FAQ rich results in May 2026.
-- `robots.txt` and [`llms.txt`](https://llmstxt.org) produced at build time from `src/site.config.mjs` (static endpoints). `llms.txt` is for other services: [Google says](https://developers.google.com/search/updates) it does not need it for Search and that it neither helps nor hurts rankings.
+- A shared layout with the title, the description, one canonical link, Open Graph tags and a JSON-LD block: see [what the layout writes](#what-the-layout-writes).
+- `robots.txt` and [`llms.txt`](https://llmstxt.org) produced at build time from `src/site.config.mjs` (static endpoints).
 - A sitemap through the official `@astrojs/sitemap` integration.
 - A [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) budget (`lighthouserc.json`): performance and best-practices at least 0.9, accessibility and SEO at least 0.95.
 - Tests that build the site and check the output (`tests/build.test.js`), and a CI workflow that also runs Lighthouse.
@@ -28,6 +28,17 @@ Edit `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) and use these scri
 - `npm run lighthouse`: budget check on `dist/`, so run `npm test` or `npm run build` first (needs Chrome; set `CHROME_PATH` if it is not found).
 
 Node 22.23.4 or newer; Astro 7 does not support odd-numbered versions such as 23. Add each new page to `PAGES` in `src/pages/llms.txt.ts`.
+
+## What the layout writes
+
+- `src/layouts/Base.astro` writes `<title>`, meta description, one absolute `rel=canonical` and `lang`.
+- Open Graph tags: title, description, URL and type. There is no `og:image`, so add yours.
+- A JSON-LD block, `WebSite` by default. Pages can pass their own: see `src/pages/about.astro` for a `BreadcrumbList` and `examples/page-with-faq.example.astro` for `FAQPage`.
+- The `FAQPage` example also shows the questions on the page, because Google asks that marked-up content be visible. Google stopped showing FAQ rich results in May 2026.
+
+## Who `llms.txt` is for
+
+`llms.txt` is for other services: [Google says](https://developers.google.com/search/updates) it does not need it for Search and that it neither helps nor hurts rankings.
 
 ## Rules and sources
 
