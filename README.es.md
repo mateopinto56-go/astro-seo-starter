@@ -8,8 +8,8 @@ Una plantilla mínima de sitio estático con [Astro](https://astro.build) que ya
 
 Qué incluye:
 
-- Un layout compartido (`src/layouts/Base.astro`) con `<title>`, meta descripción, un solo `rel=canonical` absoluto, etiquetas Open Graph (título, descripción, URL y tipo; no hay `og:image`, así que añade la tuya), `lang` y un bloque JSON-LD (por defecto `WebSite`; cada página puede pasar el suyo: ver `src/pages/about.astro` para un `BreadcrumbList` y `examples/page-with-faq.example.astro` para `FAQPage`). Ese ejemplo muestra también las preguntas en la página, porque Google pide que el contenido marcado sea visible. Google dejó de mostrar los resultados enriquecidos de FAQ en mayo de 2026.
-- `robots.txt` y [`llms.txt`](https://llmstxt.org) producidos en la compilación a partir de `src/site.config.mjs` (endpoints estáticos). `llms.txt` es para otros servicios: [Google dice](https://developers.google.com/search/updates) que no lo necesita para la Búsqueda y que ni mejora ni empeora la posición.
+- Un layout compartido con el título, la descripción, un solo enlace canonical, etiquetas Open Graph y un bloque JSON-LD: mira [lo que escribe el layout](#lo-que-escribe-el-layout).
+- `robots.txt` y [`llms.txt`](https://llmstxt.org) producidos en la compilación a partir de `src/site.config.mjs` (endpoints estáticos).
 - Un sitemap con la integración oficial `@astrojs/sitemap`.
 - Un presupuesto de [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (`lighthouserc.json`): rendimiento y buenas prácticas de al menos 0.9, accesibilidad y SEO de al menos 0.95.
 - Pruebas que compilan el sitio y revisan la salida (`tests/build.test.js`), y un flujo de CI que además ejecuta Lighthouse.
@@ -28,6 +28,18 @@ Edita `src/site.config.mjs` (`url`, `name`, `summary`, `lang`) y usa estos scrip
 - `npm run lighthouse`: revisión del presupuesto sobre `dist/`, así que ejecuta antes `npm test` o `npm run build` (necesita Chrome; define `CHROME_PATH` si no lo encuentra).
 
 Node 22.23.4 o superior; Astro 7 no admite versiones impares como la 23. Añade cada página nueva a `PAGES` en `src/pages/llms.txt.ts`.
+
+## Lo que escribe el layout
+
+- `src/layouts/Base.astro` escribe `<title>`, meta descripción, un solo `rel=canonical` absoluto y `lang`.
+- Etiquetas Open Graph: título, descripción, URL y tipo. No hay `og:image`, así que añade la tuya.
+- Un bloque JSON-LD, por defecto `WebSite`. Cada página puede pasar el suyo: ver `src/pages/about.astro` para un `BreadcrumbList` y `examples/page-with-faq.example.astro` para `FAQPage`.
+- El ejemplo de `FAQPage` muestra también las preguntas en la página, porque Google pide que el contenido marcado sea visible.
+- Google dejó de mostrar los resultados enriquecidos de FAQ en mayo de 2026.
+
+## Para quién es `llms.txt`
+
+`llms.txt` es para otros servicios: [Google dice](https://developers.google.com/search/updates) que no lo necesita para la Búsqueda y que ni mejora ni empeora la posición.
 
 ## Reglas y fuentes
 

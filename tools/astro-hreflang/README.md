@@ -80,8 +80,11 @@ The pure function `hreflangLinks({ ...options, pathname })` is exported from `as
 
 ## Tests
 
+From the root of the repository, because the tests build a page with Astro:
+
 ```sh
-node --test
+npm ci
+node --test tools/astro-hreflang/tests/*.test.js
 ```
 
 ## License
