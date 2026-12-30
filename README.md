@@ -2,9 +2,9 @@ English | [Español](README.es.md)
 
 # astro-seo-starter
 
-A minimal [Astro](https://astro.build) static-site template with the technical SEO basics already wired and tested. This is what a build of the template writes:
+A minimal [Astro](https://astro.build) static-site template with the technical SEO basics already wired and tested. You write the address of the site once, and the build puts it in `robots.txt`, the sitemap, `llms.txt` and the canonical link of each page. With a made-up bakery:
 
-![Terminal: the built robots.txt with its sitemap address, llms.txt with the two pages, and the canonical link of the about page](docs/demo.gif)
+![Terminal: site.config.mjs has the address and the name of Harbor Bakery. After npm run build, robots.txt has the address of its sitemap and llms.txt links to its home page](docs/demo.gif)
 
 What it includes:
 

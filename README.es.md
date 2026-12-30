@@ -2,9 +2,9 @@
 
 # astro-seo-starter
 
-Una plantilla mínima de sitio estático con [Astro](https://astro.build) que ya trae los fundamentos técnicos de SEO conectados y probados. Esto es lo que escribe una compilación de la plantilla:
+Una plantilla mínima de sitio estático con [Astro](https://astro.build) que ya trae los fundamentos técnicos de SEO conectados y probados. Escribes la dirección del sitio una sola vez y la compilación la pone en `robots.txt`, el sitemap, `llms.txt` y el enlace canonical de cada página. Con una panadería inventada:
 
-![Terminal: el robots.txt compilado con la dirección de su sitemap, llms.txt con las dos páginas y el enlace canonical de la página «about»](docs/demo.gif)
+![Terminal: site.config.mjs tiene la dirección y el nombre de Harbor Bakery. Tras npm run build, robots.txt lleva la dirección de su sitemap y llms.txt enlaza a su portada](docs/demo.gif)
 
 Qué incluye:
 
