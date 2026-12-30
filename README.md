@@ -2,7 +2,11 @@ English | [Español](README.es.md)
 
 # astro-seo-starter
 
-A minimal [Astro](https://astro.build) static-site template with the technical SEO basics already wired and tested:
+A minimal [Astro](https://astro.build) static-site template with the technical SEO basics already wired and tested. You write the address of the site once, and the build puts it in `robots.txt`, the sitemap, `llms.txt` and the canonical link of each page. With a made-up bakery:
+
+![Terminal: site.config.mjs has the address and the name of Harbor Bakery. After npm run build, robots.txt has the address of its sitemap and llms.txt links to its home page](docs/demo.gif)
+
+What it includes:
 
 - A shared layout (`src/layouts/Base.astro`) with `<title>`, meta description, one absolute `rel=canonical`, Open Graph tags (title, description, URL and type; there is no `og:image`, so add yours), `lang`, and a JSON-LD block (default `WebSite`; pages can pass their own, see `src/pages/about.astro` for a `BreadcrumbList` and `examples/page-with-faq.example.astro` for `FAQPage`). That example also shows the questions on the page, because Google asks that marked-up content be visible. Google stopped showing FAQ rich results in May 2026.
 - `robots.txt` and [`llms.txt`](https://llmstxt.org) produced at build time from `src/site.config.mjs` (static endpoints). `llms.txt` is for other services: [Google says](https://developers.google.com/search/updates) it does not need it for Search and that it neither helps nor hurts rankings.
