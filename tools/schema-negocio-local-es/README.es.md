@@ -24,14 +24,14 @@ parsearHorario("L-V 8 a 14 y 16 a 20");
 // [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["https://schema.org/Monday", ...], opens: "08:00", closes: "14:00" }, ...]
 ```
 
-Sintaxis de horario (grupos separados por `;`): `Lun a Vie 9-18`, `Sáb 9:30-13:00`, `L-V 8 a 14 y 16 a 20`, `Lun, Mié y Vie 10-14`, `Domingo cerrado`, `24 horas`. Si algo no se entiende, lanza un error en español que indica la parte que falló.
+Ejemplos de horarios que lee (grupos separados por `;`): `Lun a Vie 9-18`, `Sáb 9:30-13:00`, `L-V 8 a 14 y 16 a 20`, `Lun, Mié y Vie 10-14`, `Domingo cerrado`, `24 horas`. Si algo no se entiende, lanza un error en español que indica la parte que falló.
 
 ## Reglas aplicadas (salen de las fuentes, sin inventar)
 
 - Requeridos: `name`, `address`. Recomendados: `geo`, `openingHoursSpecification`, `priceRange`, `telephone`, `url`.
-- `geo` pide al menos 5 decimales (Google) y rango válido. `priceRange` con menos de 100 caracteres.
+- `geo` pide al menos 5 decimales, como Google (un número con 4 también pasa: el quinto puede ser un cero que JavaScript quita), y rango válido. `priceRange` con menos de 100 caracteres.
 - 24 horas = `00:00`-`23:59`; cerrado todo el día = `00:00`-`00:00` (guía de Google). Si `closes` < `opens`, el tramo pasa al día siguiente (schema.org).
-- Comprobaciones propias de la librería: `telephone` en E.164, URL absolutas y `@type` igual a `LocalBusiness` o un subtipo (lista extraída del vocabulario de schema.org V30.1).
+- Comprobaciones propias de la librería: `telephone` en E.164, `url` y `menu` absolutas y `@type` igual a `LocalBusiness` o un subtipo (lista extraída del vocabulario de schema.org V30.1).
 
 ## Fuentes
 

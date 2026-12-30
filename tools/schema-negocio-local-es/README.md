@@ -24,14 +24,14 @@ parsearHorario("L-V 8 a 14 y 16 a 20");
 // [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["https://schema.org/Monday", ...], opens: "08:00", closes: "14:00" }, ...]
 ```
 
-Accepted schedule syntax (groups separated by `;`): `Lun a Vie 9-18`, `Sáb 9:30-13:00`, `L-V 8 a 14 y 16 a 20`, `Lun, Mié y Vie 10-14`, `Domingo cerrado`, `24 horas`. Anything else throws a Spanish error naming the failing part.
+Examples of schedules it reads (groups separated by `;`): `Lun a Vie 9-18`, `Sáb 9:30-13:00`, `L-V 8 a 14 y 16 a 20`, `Lun, Mié y Vie 10-14`, `Domingo cerrado`, `24 horas`. If it cannot read a part, it throws an error in Spanish that names it.
 
 ## Rules applied (from the sources, nothing invented)
 
 - Required: `name`, `address`. Recommended: `geo`, `openingHoursSpecification`, `priceRange`, `telephone`, `url`.
-- `geo` latitude/longitude need at least 5 decimals (Google) and a valid range. `priceRange` under 100 characters.
+- `geo` latitude/longitude need at least 5 decimals, as Google asks (a number with 4 also passes: the last one can be a zero that JavaScript drops), and a valid range. `priceRange` under 100 characters.
 - 24 hours = `00:00`-`23:59`; closed all day = `00:00`-`00:00` (Google guide). If `closes` < `opens` the range spans into the next day (schema.org).
-- Library-specific checks: `telephone` in E.164, absolute URLs, `@type` must be `LocalBusiness` or a subtype (list extracted from the schema.org vocabulary V30.1).
+- Library-specific checks: `telephone` in E.164, `url` and `menu` absolute, `@type` must be `LocalBusiness` or a subtype (list extracted from the schema.org vocabulary V30.1).
 
 ## Sources
 
