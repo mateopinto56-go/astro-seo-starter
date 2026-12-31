@@ -84,7 +84,7 @@ export function hreflangLinks({
   const key = Object.keys(slugs).find((k) => clean(slugs[k][current] ?? k) === rest) ?? rest;
 
   const urlFor = (locale) => {
-    const slug = slugs[key]?.[locale] ?? key;
+    const slug = (Object.hasOwn(slugs, key) ? slugs[key]?.[locale] : undefined) ?? key;
     const prefix = locale === defaultLocale && !prefixDefaultLocale ? '' : locale;
     const path = formatPath(`${basePath}/${clean([prefix, slug].filter(Boolean).join('/'))}`, trailingSlash);
     return base.origin + (path === '' ? '/' : path);

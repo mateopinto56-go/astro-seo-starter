@@ -113,6 +113,8 @@ test('a page named like something every object has is a page, not a language', (
     assert.equal(get(links, 'en-US'), `https://example.com/${page}/`);
     assert.deepEqual(hreflangLinks({ ...base, pathname: `/es/${page}/` }), links);
   }
+  // Object.is exists, and "is" is Icelandic
+  assert.equal(get(hreflangLinks({ ...base, locales: ['en', 'is'], pathname: '/constructor/' }), 'is'), 'https://example.com/is/constructor/');
   assert.throws(() => hreflangLinks({ ...base, pathname: '/', defaultLocale: 'constructor' }), /not in locales/);
 });
 
