@@ -94,3 +94,19 @@ test("un día abierto y cerrado, y un nombre que no es un día", () => {
   assert.throws(() => parsearHorario("Lun a Dom 9-18; Domingo cerrado"), /abierto y cerrado/);
   assert.throws(() => parsearHorario("Lun a constructor 9-18"), /No se entiende el día/);
 });
+
+test("cada forma de escribir un día es ese día", () => {
+  const formas = [["Lun", "Lunes", "L"], ["Mar", "Martes", "M"], ["Mié", "Miércoles", "X"], ["Jue", "Jueves", "J"], ["Vie", "Viernes", "V"], ["Sáb", "Sábado", "S"], ["Dom", "Domingo", "D"]];
+  const dias = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map(U);
+  for (const [i, lista] of formas.entries()) for (const dia of [...lista, `${lista[0]}.`]) assert.deepEqual(parsearHorario(`${dia} 9-18`)[0].dayOfWeek, [dias[i]], dia);
+  for (const todos of ["9-18", "24 horas", "cerrado", "L-D 9-18"]) assert.deepEqual(parsearHorario(todos)[0].dayOfWeek, dias, todos);
+});
+
+test("la primera y la última hora del día, con minutos en las dos puntas", () => {
+  const horas = (t) => parsearHorario(t).map(({ opens, closes }) => [opens, closes]);
+  assert.deepEqual(horas("Lun 0-23"), [["00:00", "23:00"]]);
+  assert.deepEqual(horas("Lun 00:00-23:59"), [["00:00", "23:59"]]);
+  assert.deepEqual(horas("Lun 8:15 a 13.45h y 15:00-19:30"), [["08:15", "13:45"], ["15:00", "19:30"]]);
+  for (const mala of ["Lun 24-3", "Lun 9-24", "Lun 9-18:60", "Lun 9:60-18"]) assert.throws(() => parsearHorario(mala), /fuera de rango/, mala);
+  for (const rara of ["Lun 9:5-18", "Lun 9-18:5", "Lun 9:300-18", "Lun 100-18"]) assert.throws(() => parsearHorario(rara), /No se entiende el rango/, rara);
+});

@@ -63,7 +63,7 @@ export function hreflangLinks({
   xDefault = true,
 }) {
   const map = normalizeLocales(locales);
-  if (!(defaultLocale in map)) throw new Error(`hreflang: defaultLocale "${defaultLocale}" is not in locales`);
+  if (!Object.hasOwn(map, defaultLocale)) throw new Error(`hreflang: defaultLocale "${defaultLocale}" is not in locales`);
   if (!TRAILING.includes(trailingSlash)) throw new Error(`hreflang: invalid trailingSlash "${trailingSlash}"`);
   let base;
   try {
@@ -78,8 +78,9 @@ export function hreflangLinks({
   let local = `/${clean(pathname)}`;
   if (basePath && (local === basePath || local.startsWith(`${basePath}/`))) local = local.slice(basePath.length);
   const segments = local.split('/').filter(Boolean);
-  const current = segments[0] in map ? segments[0] : defaultLocale;
-  const rest = (segments[0] in map ? segments.slice(1) : segments).join('/');
+  const hasLocale = segments.length > 0 && Object.hasOwn(map, segments[0]); // not "in": /constructor/ is a page
+  const current = hasLocale ? segments[0] : defaultLocale;
+  const rest = (hasLocale ? segments.slice(1) : segments).join('/');
   const key = Object.keys(slugs).find((k) => clean(slugs[k][current] ?? k) === rest) ?? rest;
 
   const urlFor = (locale) => {
