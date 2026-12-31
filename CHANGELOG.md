@@ -2,6 +2,12 @@
 
 What changed in each release, newest first. Versions follow [Semantic Versioning](https://semver.org).
 
+## [v0.2.1](https://github.com/mateopinto56-go/astro-seo-starter/releases/tag/v0.2.1) - 2027-01-01
+
+Fixes the `hreflang` links of a page at `/constructor/`, a common address for a builder's site in Spanish. `astro-hreflang` took the name for a language, so the links of that page went to the home page of each language. The same happened with a page at `/toString/`.
+
+If you installed `astro-hreflang` from a clone of this repository, run `git pull` in the clone and build your site again. The template and its other tool do not change, but both tools have more tests.
+
 ## [v0.2.0](https://github.com/mateopinto56-go/astro-seo-starter/releases/tag/v0.2.0) - 2026-12-30
 
 - New: [`astro-hreflang`](tools/astro-hreflang/README.md), an Astro integration that writes the `hreflang` links of each page, with translated addresses. It does not check that the translation exists: a page without one still gets links to every language.
