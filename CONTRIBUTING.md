@@ -22,6 +22,8 @@ npm test
 
 The same command runs in CI on every pull request. Please make sure it passes before you open one.
 
+`npm run build` stops while the template has its sample values. To build it as it comes, as the tests do: `SAMPLE_SITE=1 npm run build`.
+
 ## Finding something to work on
 
 If you want to take an open issue, leave a comment there first, so nobody duplicates work. For anything else, open an issue with your idea.

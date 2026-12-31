@@ -2,11 +2,13 @@
 import Base from "../layouts/Base.astro";
 import { SITE } from "../site.config.mjs";
 import { abs } from "../url.mjs";
+const name = "About";
+// The last item has no address: Google takes the one of the page, so a copy of this file is right too.
 const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
   { "@type": "ListItem", position: 1, name: "Home", item: abs(SITE.url, "/") },
-  { "@type": "ListItem", position: 2, name: "About", item: abs(SITE.url, "/about/") } ] };
+  { "@type": "ListItem", position: 2, name } ] };
 ---
-<Base title={`About ${SITE.name}`} description="Who runs this site, what it covers and how to get in touch with the team." path="/about/" jsonLd={jsonLd}>
-  <h1>About</h1>
+<Base title={`${name} ${SITE.name}`} description="Replace this text: who runs this site, what it covers and how to get in touch with the team." jsonLd={jsonLd}>
+  <h1>{name}</h1>
   <p>Replace this text with your own content.</p>
 </Base>
