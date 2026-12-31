@@ -2,6 +2,29 @@
 
 What changed in each release, newest first. Versions follow [Semantic Versioning](https://semver.org).
 
+## [v0.3.0](https://github.com/mateopinto56-go/astro-seo-starter/releases/tag/v0.3.0) - 2027-01-01
+
+The build stops while the site still has the sample values of the template. Until now a site with `https://example.com` in `url` was built without a word, and the canonical link of each page asked Google to show `example.com` instead of that site.
+
+### What changes
+
+- `npm run build` stops before it writes anything, and lists what to change with its file: the sample address, the sample name, and each `Replace this text` left in `src/`. It also stops with an address that only works on your computer, that starts with `http://`, or that has a query or a fragment. `npm run dev` does not stop for this.
+- An address without `https://` in front gave `Invalid URL`. Now the message says how to write it.
+- A copy of `about.astro` or of the FAQ example kept the address of the original in its canonical link, so the new page asked Google to show the old one. The sample pages no longer write their own address.
+- The description of the home page is your `summary` and nothing else. It ended with a sentence of the template, in English in every site.
+
+### What you need to do
+
+A site made from an earlier version does not change by itself. Look at three things in it:
+
+- `url` in `src/site.config.mjs` is the address of your site, with `https://`.
+- No page has the `path` of another one: `grep -rn "path=" src/pages` lists them. A page that is an original does not need `path`.
+- `src/pages/index.astro` does not say "Start here to find the main pages of the site", unless you want it.
+
+To have the check there too, copy `scripts/sample-check.mjs` and the two lines of `astro.config.mjs` that use it, with their `import`.
+
+If a script of yours builds the template as it comes, set `SAMPLE_SITE=1` in it.
+
 ## [v0.2.1](https://github.com/mateopinto56-go/astro-seo-starter/releases/tag/v0.2.1) - 2027-01-01
 
 Fixes the `hreflang` links of a page at `/constructor/`, a common address for a builder's site in Spanish. `astro-hreflang` took the name for a language, so the links of that page went to the home page of each language. The same happened with a page at `/toString/`. In a site with Icelandic (`is`), the link to that language was also broken.
