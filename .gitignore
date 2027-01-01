@@ -9,3 +9,5 @@ tests/fixtures/subpath/src/layouts/Base.astro
 tests/fixtures/subpath/src/url.mjs
 tests/fixtures/subpath/src/pages/*.txt.ts
 tests/fixtures/subpath/src/pages/faq.astro
+tests/fixtures/subpath/src/pages/questions.astro
+tests/fixtures/subpath/scripts/

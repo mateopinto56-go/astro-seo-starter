@@ -1,17 +1,20 @@
 import test, { before } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, readFileSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, readFileSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stripVTControlCharacters } from "node:util";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE = join(ROOT, "tests", "fixtures", "subpath");
+process.env.SAMPLE_SITE = "1"; // the fixture is at example.com, where a build stops
+
 // Copy the real sources into the fixture so the test never runs on a stale copy.
 before(() => {
-  mkdirSync(join(FIXTURE, "src", "layouts"), { recursive: true });
-  for (const f of ["astro.config.mjs", "src/url.mjs", "src/layouts/Base.astro", "src/pages/robots.txt.ts", "src/pages/llms.txt.ts"]) copyFileSync(join(ROOT, f), join(FIXTURE, f));
-  copyFileSync(join(ROOT, "examples", "page-with-faq.example.astro"), join(FIXTURE, "src", "pages", "faq.astro"));
+  for (const dir of ["scripts", "src/layouts"]) mkdirSync(join(FIXTURE, dir), { recursive: true });
+  for (const f of ["astro.config.mjs", "scripts/sample-check.mjs", "src/url.mjs", "src/layouts/Base.astro", "src/pages/robots.txt.ts", "src/pages/llms.txt.ts"]) copyFileSync(join(ROOT, f), join(FIXTURE, f));
+  for (const f of ["faq.astro", "questions.astro"]) copyFileSync(join(ROOT, "examples", "page-with-faq.example.astro"), join(FIXTURE, "src", "pages", f));
   const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
@@ -24,6 +27,7 @@ for (const [name, page, url] of [
   ["a path that starts with // names another site", "mirror", "https://other.example/original/"],
   ["a path can be a number", "number-path", "https://example.com/blog/404"],
   ["a path can have spaces around it", "spaces", "https://example.com/blog/p/"],
+  ["a copy of the example page has the address of the copy", "questions", "https://example.com/blog/questions/"],
 ]) test(name, () => {
   const h = readFileSync(join(FIXTURE, "dist", page, "index.html"), "utf8");
   assert.equal(h.match(/rel="canonical" href="([^"]*)"/)[1], url);
@@ -68,6 +72,26 @@ test("the FAQ example shows every question and answer it marks up", () => {
   const questions = JSON.parse(block).mainEntity;
   assert.ok(questions.length >= 1);
   for (const q of questions) for (const text of [q.name, q.acceptedAnswer.text]) assert.ok(main.includes(text), `not visible on the page: ${text}`);
+});
+
+test("a build with sample values stops before it writes, and says what to change and where", () => {
+  const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build", "--outDir", "dist/refused"], { cwd: FIXTURE, encoding: "utf8", env: { ...process.env, SAMPLE_SITE: "" } });
+  const out = stripVTControlCharacters(r.stdout + r.stderr);
+  assert.equal(r.status, 1, out);
+  assert.match(out, /^- src\/site\.config\.mjs: url is "https:\/\/example\.com\/blog\/"\. Write the address of your site/m);
+  assert.match(out, /^- src\/pages\/faq\.astro:\d+ says "Replace this text/m);
+  assert.doesNotMatch(out, /Stack trace/);
+  assert.ok(!existsSync(join(FIXTURE, "dist", "refused")));
+});
+
+test("an address without https:// says how to write it", () => {
+  const config = join(FIXTURE, "astro.config.mjs");
+  const text = readFileSync(config, "utf8");
+  writeFileSync(config, text.replace("address(SITE.url)", 'address("www.harborbakery.example")'));
+  const r = spawnSync(join(ROOT, "node_modules", ".bin", "astro"), ["build"], { cwd: FIXTURE, encoding: "utf8" });
+  writeFileSync(config, text);
+  assert.equal(r.status, 1);
+  assert.match(stripVTControlCharacters(r.stdout + r.stderr), /^src\/site\.config\.mjs: url is "www\.harborbakery\.example"\. Write the whole address, with https:\/\/ at the start/m);
 });
 
 // Keep the next tests last: their builds replace the fixture's dist/.
