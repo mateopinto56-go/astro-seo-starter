@@ -106,3 +106,26 @@ test('slugs with accents are reciprocal, encoded or not', () => {
     assert.deepEqual(hreflangLinks({ ...accents, pathname }), first, pathname);
   }
 });
+
+test('a page named like something every object has is a page, not a language', () => {
+  for (const page of ['constructor', 'toString', '__proto__']) {
+    const links = hreflangLinks({ ...base, pathname: `/${page}/` });
+    assert.equal(get(links, 'en-US'), `https://example.com/${page}/`);
+    assert.deepEqual(hreflangLinks({ ...base, pathname: `/es/${page}/` }), links);
+  }
+  // Object.is exists, and "is" is Icelandic
+  assert.equal(get(hreflangLinks({ ...base, locales: ['en', 'is'], pathname: '/constructor/' }), 'is'), 'https://example.com/is/constructor/');
+  assert.throws(() => hreflangLinks({ ...base, pathname: '/', defaultLocale: 'constructor' }), /not in locales/);
+});
+
+test('a base path is dropped only when it is the whole first folder', () => {
+  const docs = (pathname) => get(hreflangLinks({ ...base, site: 'https://example.com/docs', pathname }), 'es-ES');
+  assert.equal(docs('/docs'), 'https://example.com/docs/es/');
+  assert.equal(docs('/docs/a/'), 'https://example.com/docs/es/a/');
+  assert.equal(docs('/docsify/'), 'https://example.com/docs/es/docsify/');
+});
+
+test('locale paths and tags of the wrong kind throw', () => {
+  for (const locales of [{ '': 'es' }, [''], [5], { es: '' }, { es: 'x-private' }, { es: 'root' }, { es: 'engl' }]) assert.throws(() => normalizeLocales(locales), /^Error: hreflang: /);
+  assert.ok(isValidBcp47('fil')); // three letters
+});

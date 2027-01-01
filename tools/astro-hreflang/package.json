@@ -1,6 +1,6 @@
 {
   "name": "astro-hreflang",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Astro integration that adds hreflang alternates and x-default to the head, with localized slugs.",
   "type": "module",
   "license": "MIT",
